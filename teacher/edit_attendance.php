@@ -161,7 +161,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <td><strong><?= e($sess['subject_code']) ?></strong> - <?= e($sess['subject_name']) ?></td>
                                     <td><span class="badge bg-secondary"><?= $sess['total_students'] ?></span></td>
                                     <td><span class="text-success fw-bold"><?= $sess['present_count'] ?></span></td>
-                                    <td><span class="text-warning fw-bold"><?= $sess['late_count'] ?></span></td>
+                                    <td><span class="text-late fw-bold"><?= $sess['late_count'] ?></span></td>
                                     <td><span class="text-danger fw-bold"><?= $sess['absent_count'] ?></span></td>
                                     <td><span class="badge bg-info-subtle text-info border"><i class="bi bi-shield-check me-1"></i>Admin approval required</span></td>
                                     <td class="text-end">

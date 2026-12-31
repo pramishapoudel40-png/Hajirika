@@ -173,9 +173,9 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div class="card p-3 bg-warning-subtle border-0 shadow-sm text-center">
-                <span class="text-warning-emphasis small fw-semibold">Late</span>
-                <h4 class="fw-bold my-1 text-warning-emphasis"><?= $late_count ?></h4>
+            <div class="card p-3 bg-late-subtle border-0 shadow-sm text-center">
+                <span class="text-late small fw-semibold">Late</span>
+                <h4 class="fw-bold my-1 text-late"><?= $late_count ?></h4>
             </div>
         </div>
         <div class="col-6 col-md-3">

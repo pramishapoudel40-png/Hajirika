@@ -403,7 +403,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <button type="button" id="markAllPresent" class="btn btn-sm btn-outline-success" <?= !$form_is_editable ? 'disabled' : '' ?>>
                                 <i class="bi bi-check-all me-1"></i> Mark All Present
                             </button>
-                            <button type="button" id="markAllLate" class="btn btn-sm btn-outline-warning" <?= !$form_is_editable ? 'disabled' : '' ?>>
+                            <button type="button" id="markAllLate" class="btn btn-sm btn-outline-late" <?= !$form_is_editable ? 'disabled' : '' ?>>
                                 <i class="bi bi-clock-history me-1"></i> Mark All Late
                             </button>
                             <button type="button" id="markAllAbsent" class="btn btn-sm btn-outline-danger" <?= !$form_is_editable ? 'disabled' : '' ?>>
@@ -436,7 +436,7 @@ require_once __DIR__ . '/../includes/header.php';
                                         $current_status = $existing_attendance[$sid]['status'] ?? 'Present';
                                         $current_remark = $existing_attendance[$sid]['remarks'] ?? '';
                                     ?>
-                                        <tr class="<?= $current_status === 'Present' ? 'table-success table-opacity-10' : ($current_status === 'Absent' ? 'table-danger table-opacity-10' : 'table-warning table-opacity-10') ?>">
+                                        <tr class="<?= $current_status === 'Present' ? 'table-success table-opacity-10' : ($current_status === 'Absent' ? 'table-danger table-opacity-10' : 'table-late table-opacity-10') ?>">
                                             <td>
                                                 <span class="badge bg-light text-dark border fw-semibold"><?= e($st['roll_no']) ?></span>
                                             </td>
@@ -473,7 +473,7 @@ require_once __DIR__ . '/../includes/header.php';
                                                         autocomplete="off" 
                                                         <?= $current_status === 'Late' ? 'checked' : '' ?>
                                                         <?= !$form_is_editable ? 'disabled' : '' ?>>
-                                                    <label class="btn btn-outline-warning btn-sm py-1.5 fw-semibold" for="status_late_<?= $sid ?>">
+                                                    <label class="btn btn-outline-late btn-sm py-1.5 fw-semibold" for="status_late_<?= $sid ?>">
                                                         <i class="bi bi-clock"></i> Late
                                                     </label>
 

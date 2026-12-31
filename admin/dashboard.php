@@ -204,7 +204,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </div>
                             <div>
                                 <small class="text-muted d-block">Late</small>
-                                <strong class="text-warning"><?= $total_late ?></strong>
+                                <strong class="text-late"><?= $total_late ?></strong>
                             </div>
                             <div>
                                 <small class="text-muted d-block">Absent</small>
@@ -308,7 +308,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <td><?= e($sess['teacher_name']) ?></td>
                                     <td><span class="badge bg-secondary"><?= $sess['total_marked'] ?></span></td>
                                     <td><span class="text-success fw-bold"><?= $sess['present_count'] ?></span></td>
-                                    <td><span class="text-warning fw-bold"><?= $sess['late_count'] ?></span></td>
+                                    <td><span class="text-late fw-bold"><?= $sess['late_count'] ?></span></td>
                                     <td><span class="text-danger fw-bold"><?= $sess['absent_count'] ?></span></td>
                                 </tr>
                             <?php endforeach; ?>

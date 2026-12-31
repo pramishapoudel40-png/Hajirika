@@ -45,7 +45,7 @@ $page_title = $page_title ?? 'Dashboard';
     <aside id="sidebar" class="d-flex flex-column flex-shrink-0">
         <a href="<?= BASE_URL ?>" class="sidebar-brand text-decoration-none">
             <i class="bi bi-mortarboard-fill text-primary fs-4"></i>
-            <span>HajiriKhata</span>
+            <span>Hajirika</span>
         </a>
 
         <div class="px-3 py-2 border-bottom border-secondary border-opacity-25">

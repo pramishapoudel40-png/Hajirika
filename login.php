@@ -117,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="d-inline-flex align-items-center justify-content-center bg-white bg-opacity-25 rounded-circle p-3 mb-2">
             <i class="bi bi-mortarboard-fill fs-2"></i>
         </div>
-        <h4 class="fw-bold mb-1">HajiriKhata</h4>
+        <h4 class="fw-bold mb-1">Hajirika</h4>
         <p class="small text-white-50 mb-0">College Attendance Management System</p>
     </div>
 

@@ -245,7 +245,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <td><strong><?= e($sess['subject_code']) ?></strong> - <?= e($sess['subject_name']) ?></td>
                                     <td><span class="badge bg-secondary"><?= $sess['total_marked'] ?></span></td>
                                     <td><span class="text-success fw-bold"><?= $sess['present_count'] ?></span></td>
-                                    <td><span class="text-warning fw-bold"><?= $sess['late_count'] ?></span></td>
+                                    <td><span class="text-late fw-bold"><?= $sess['late_count'] ?></span></td>
                                     <td><span class="text-danger fw-bold"><?= $sess['absent_count'] ?></span></td>
                                     <td class="text-end">
                                         <a href="take_attendance.php?subject_id=<?= $sess['subject_id'] ?>&attendance_date=<?= $sess['attendance_date'] ?>&time_slot=<?= urlencode($sess['time_slot']) ?>" class="btn btn-sm btn-outline-primary" title="View session or request admin correction">

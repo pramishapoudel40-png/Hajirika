@@ -203,7 +203,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <td><?= (int)$semester['session_count'] ?></td>
                                     <td><?= $marked ?></td>
                                     <td><span class="text-success fw-semibold"><?= $present ?></span></td>
-                                    <td><span class="text-warning fw-semibold"><?= $late ?></span></td>
+                                    <td><span class="text-late fw-semibold"><?= $late ?></span></td>
                                     <td><span class="text-danger fw-semibold"><?= (int)$semester['absent_count'] ?></span></td>
                                     <td><?= $rate === null ? '<span class="text-muted">N/A</span>' : get_percentage_badge($rate) ?></td>
                                 </tr>

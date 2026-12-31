@@ -1,4 +1,4 @@
-# HajiriKhata - College Attendance Management System
+# Hajirika - College Attendance Management System
 
 A full-stack, responsive, and secure **College Attendance Management System** built with modern PHP (PDO, OOP/Prepared Statements), MySQL, Bootstrap 5, HTML5, and JavaScript.
 
@@ -69,7 +69,7 @@ A full-stack, responsive, and secure **College Attendance Management System** bu
 ### Quick Setup Steps
 1. Place this project folder in your XAMPP `htdocs` directory:
    ```
-   C:\xampp\htdocs\Attendence System\
+   C:\xampp\htdocs\AttendenceSystem\Hajirika\
    ```
 2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
 3. Open phpMyAdmin (`http://localhost/phpmyadmin/`) or MySQL CLI.
@@ -80,7 +80,7 @@ A full-stack, responsive, and secure **College Attendance Management System** bu
 8. Run [`migrations/add_exam_results.sql`](migrations/add_exam_results.sql) once to add exam result storage to an existing database; it is safe when the tables already exist.
 9. Open your web browser and navigate to:
    ```
-   http://localhost/Attendence%20System/
+   http://localhost/AttendenceSystem/Hajirika/
    ```
 
 ### Sharing Attendance Between Computers

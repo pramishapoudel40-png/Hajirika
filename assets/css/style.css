@@ -1,4 +1,4 @@
-/* HajiriKhata Attendance System - Modern UI Styles */
+/* Hajirika Attendance System - Modern UI Styles */
 :root {
     --primary-color: #3b82f6;
     --primary-hover: #2563eb;
@@ -11,7 +11,42 @@
     --card-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
     --present-color: #10b981;
     --absent-color: #ef4444;
-    --late-color: #f59e0b;
+    --late-color: #b45309;
+    --late-bg-color: #fef3c7;
+    --late-border-color: #fcd34d;
+    --late-text-color: #92400e;
+}
+
+.text-late {
+    color: var(--late-text-color) !important;
+}
+
+.bg-late-subtle {
+    background-color: var(--late-bg-color) !important;
+}
+
+.border-late-subtle {
+    border-color: var(--late-border-color) !important;
+}
+
+.table-late {
+    --bs-table-color: var(--late-text-color);
+    --bs-table-bg: var(--late-bg-color);
+    --bs-table-border-color: var(--late-border-color);
+    color: var(--bs-table-color);
+    border-color: var(--bs-table-border-color);
+}
+
+.btn-outline-late {
+    color: var(--late-text-color);
+    border-color: var(--late-color);
+}
+
+.btn-outline-late:hover,
+.btn-check:checked + .btn-outline-late {
+    color: #fff;
+    background-color: var(--late-color);
+    border-color: var(--late-color);
 }
 
 body {
@@ -145,12 +180,6 @@ body {
     color: #fff;
 }
 
-.attendance-toggle-group .btn-check:checked + .btn-outline-warning {
-    background-color: var(--late-color);
-    border-color: var(--late-color);
-    color: #fff;
-}
-
 /* Table Styling */
 .table th {
     font-weight: 600;
@@ -210,9 +239,16 @@ body {
 }
 
 /* Printable Sheet styles */
+.print-only {
+    display: none;
+}
+
 @media print {
     #sidebar, .top-navbar, .no-print, .btn, .alert {
         display: none !important;
+    }
+    .print-only {
+        display: block !important;
     }
     .main-wrapper {
         margin: 0 !important;

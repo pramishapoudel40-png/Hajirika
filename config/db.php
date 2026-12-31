@@ -6,7 +6,7 @@
 
 // Define system constants
 if (!defined('APP_NAME')) {
-    define('APP_NAME', 'HajiriKhata - College Attendance System');
+    define('APP_NAME', 'Hajirika - College Attendance System');
 }
 if (!defined('BASE_URL')) {
     // Build the URL from the actual project folder under the web root.

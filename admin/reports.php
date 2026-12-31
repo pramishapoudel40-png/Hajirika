@@ -13,9 +13,11 @@ require_role('admin');
 
 // Filter Parameters
 $subject_id    = !empty($_GET['subject_id']) ? (int)$_GET['subject_id'] : 0;
+$semester_id   = !empty($_GET['semester_id']) ? (int)$_GET['semester_id'] : 0;
 $department_id = !empty($_GET['department_id']) ? (int)$_GET['department_id'] : 0;
 $student_id    = !empty($_GET['student_id']) ? (int)$_GET['student_id'] : 0;
 $status        = clean_input($_GET['status'] ?? '');
+$attendance_date = clean_input($_GET['attendance_date'] ?? '');
 $from_date     = clean_input($_GET['from_date'] ?? date('Y-m-01')); // Default first of current month
 $to_date       = clean_input($_GET['to_date'] ?? date('Y-m-d'));    // Default today
 
@@ -31,6 +33,10 @@ if ($department_id > 0) {
     $where[] = "s.department_id = :department_id";
     $params[':department_id'] = $department_id;
 }
+if ($semester_id > 0) {
+    $where[] = "s.semester_id = :semester_id";
+    $params[':semester_id'] = $semester_id;
+}
 if ($student_id > 0) {
     $where[] = "a.student_id = :student_id";
     $params[':student_id'] = $student_id;
@@ -39,11 +45,15 @@ if (!empty($status)) {
     $where[] = "a.status = :status";
     $params[':status'] = $status;
 }
-if (!empty($from_date)) {
+if ($attendance_date !== '') {
+    $where[] = "a.attendance_date = :attendance_date";
+    $params[':attendance_date'] = $attendance_date;
+}
+if ($attendance_date === '' && !empty($from_date)) {
     $where[] = "a.attendance_date >= :from_date";
     $params[':from_date'] = $from_date;
 }
-if (!empty($to_date)) {
+if ($attendance_date === '' && !empty($to_date)) {
     $where[] = "a.attendance_date <= :to_date";
     $params[':to_date'] = $to_date;
 }
@@ -52,8 +62,43 @@ $where_clause = implode(" AND ", $where);
 
 // Fetch Filter Dropdown Data
 $departments = $pdo->query("SELECT id, name, code FROM departments ORDER BY name ASC")->fetchAll();
-$subjects    = $pdo->query("SELECT id, subject_code, subject_name FROM subjects ORDER BY subject_code ASC")->fetchAll();
+$semesters   = $pdo->query("SELECT id, name, code FROM semesters ORDER BY name ASC")->fetchAll();
+$subjects    = $pdo->query("SELECT id, subject_code, subject_name, semester_id FROM subjects ORDER BY subject_code ASC")->fetchAll();
 $students    = $pdo->query("SELECT id, roll_no, full_name FROM users WHERE role = 'student' ORDER BY roll_no ASC")->fetchAll();
+
+$print_subject = 'All Subjects';
+foreach ($subjects as $subject) {
+    if ((int)$subject['id'] === $subject_id) {
+        $print_subject = $subject['subject_code'] . ' - ' . $subject['subject_name'];
+        break;
+    }
+}
+$print_semester = 'All Semesters';
+foreach ($semesters as $semester) {
+    if ((int)$semester['id'] === $semester_id) {
+        $print_semester = $semester['name'] . ' (' . $semester['code'] . ')';
+        break;
+    }
+}
+$print_department = 'All Departments';
+foreach ($departments as $department) {
+    if ((int)$department['id'] === $department_id) {
+        $print_department = $department['name'] . ' (' . $department['code'] . ')';
+        break;
+    }
+}
+$print_student = 'All Students';
+foreach ($students as $student) {
+    if ((int)$student['id'] === $student_id) {
+        $print_student = $student['roll_no'] . ' - ' . $student['full_name'];
+        break;
+    }
+}
+$print_date_filter = $attendance_date !== ''
+    ? format_date($attendance_date)
+    : (($from_date !== '' || $to_date !== '')
+        ? ($from_date !== '' ? format_date($from_date) : 'Any date') . ' to ' . ($to_date !== '' ? format_date($to_date) : 'Any date')
+        : 'All dates');
 
 try {
     // 1. Fetch Aggregated Statistics for Filtered Query
@@ -82,6 +127,10 @@ try {
     $semester_attendance_conditions = ['a.subject_id = s.id'];
     $semester_params = [];
 
+    if ($semester_id > 0) {
+        $semester_subject_conditions[] = 'sem.id = :selected_semester_id';
+        $semester_params[':selected_semester_id'] = $semester_id;
+    }
     if ($subject_id > 0) {
         $semester_subject_conditions[] = 's.id = :semester_subject_id';
         $semester_params[':semester_subject_id'] = $subject_id;
@@ -98,11 +147,15 @@ try {
         $semester_attendance_conditions[] = 'a.status = :semester_status';
         $semester_params[':semester_status'] = $status;
     }
-    if ($from_date !== '') {
+    if ($attendance_date === '' && $from_date !== '') {
         $semester_attendance_conditions[] = 'a.attendance_date >= :semester_from_date';
         $semester_params[':semester_from_date'] = $from_date;
     }
-    if ($to_date !== '') {
+    if ($attendance_date !== '') {
+        $semester_attendance_conditions[] = 'a.attendance_date = :semester_attendance_date';
+        $semester_params[':semester_attendance_date'] = $attendance_date;
+    }
+    if ($attendance_date === '' && $to_date !== '') {
         $semester_attendance_conditions[] = 'a.attendance_date <= :semester_to_date';
         $semester_params[':semester_to_date'] = $to_date;
     }
@@ -196,42 +249,44 @@ $semester_chart_data_json = json_encode(
     JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE
 );
 
-// Build Export query string
-$export_qs = http_build_query([
-    'subject_id'    => $subject_id,
-    'department_id' => $department_id,
-    'student_id'    => $student_id,
-    'status'        => $status,
-    'from_date'     => $from_date,
-    'to_date'       => $to_date
-]);
-
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="container-fluid px-0">
+    <div class="print-only mb-3">
+        <h3>Attendance Reports &amp; Analytics</h3>
+        <p><strong>Subject:</strong> <?= e($print_subject) ?>
+            &nbsp; <strong>Semester:</strong> <?= e($print_semester) ?>
+            &nbsp; <strong>Date:</strong> <?= e($print_date_filter) ?>
+            &nbsp; <strong>Department:</strong> <?= e($print_department) ?>
+            &nbsp; <strong>Student:</strong> <?= e($print_student) ?>
+            &nbsp; <strong>Status:</strong> <?= e($status !== '' ? $status : 'All statuses') ?></p>
+    </div>
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 no-print">
         <div>
             <h3 class="fw-bold text-slate-900 mb-1">Attendance Reports & Analytics</h3>
             <p class="text-muted mb-0">Generate, filter, and export detailed system attendance records and student summaries.</p>
         </div>
         <div class="d-flex gap-2">
-            <a href="export.php?format=csv&<?= $export_qs ?>" class="btn btn-outline-success">
+            <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#attendanceActionModal">
                 <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export to CSV
-            </a>
-            <button type="button" class="btn btn-outline-dark" onclick="window.print()">
+            </button>
+            <button type="button" class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#attendanceActionModal">
                 <i class="bi bi-printer me-1"></i> Print Report / PDF
             </button>
         </div>
     </div>
 
-    <!-- Filter Control Card -->
-    <div class="card shadow-sm mb-4 no-print">
-        <div class="card-header bg-white fw-bold">
-            <i class="bi bi-funnel text-primary me-2"></i>Filter Criteria
-        </div>
-        <div class="card-body">
-            <form action="reports.php" method="GET" class="row g-3">
+    <div class="modal fade no-print" id="attendanceActionModal" tabindex="-1" aria-labelledby="attendanceActionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="attendanceActionModalLabel">Filter Attendance Report</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="reports.php" method="GET">
+                    <div class="modal-body">
+                        <div class="row g-3">
                 <div class="col-md-3">
                     <label class="form-label small fw-semibold">Subject / Course</label>
                     <select name="subject_id" class="form-select form-select-sm">
@@ -251,6 +306,18 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php foreach ($departments as $d): ?>
                             <option value="<?= $d['id'] ?>" <?= $d['id'] == $department_id ? 'selected' : '' ?>>
                                 <?= e($d['name']) ?> (<?= e($d['code']) ?>)
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label small fw-semibold">Semester</label>
+                    <select name="semester_id" class="form-select form-select-sm">
+                        <option value="">All Semesters</option>
+                        <?php foreach ($semesters as $semester): ?>
+                            <option value="<?= (int)$semester['id'] ?>" <?= (int)$semester['id'] === $semester_id ? 'selected' : '' ?>>
+                                <?= e($semester['name']) ?> (<?= e($semester['code']) ?>)
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -284,17 +351,28 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="col-md-2">
+                    <label class="form-label small fw-semibold">Specific Day</label>
+                    <input type="date" name="attendance_date" class="form-control form-control-sm" value="<?= e($attendance_date) ?>">
+                </div>
+
+                <div class="col-md-2">
                     <label class="form-label small fw-semibold">To Date</label>
                     <input type="date" name="to_date" class="form-control form-control-sm" value="<?= e($to_date) ?>">
                 </div>
-
-                <div class="col-md-10 d-flex align-items-end gap-2">
-                    <button type="submit" class="btn btn-primary btn-sm px-3">
-                        <i class="bi bi-search me-1"></i> Apply Filters
-                    </button>
-                    <a href="reports.php" class="btn btn-light btn-sm border px-3">Reset</a>
-                </div>
-            </form>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                            <a href="reports.php" class="btn btn-light border me-auto">Reset Filters</a>
+                        <button type="submit" class="btn btn-primary" formaction="reports.php">Apply Filters</button>
+                        <button type="submit" class="btn btn-outline-dark" formaction="reports.php" name="print" value="1">
+                            <i class="bi bi-printer me-1"></i> Apply &amp; Print
+                        </button>
+                        <button type="submit" class="btn btn-outline-success" formaction="export.php" name="format" value="csv">
+                            <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export CSV
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -313,9 +391,9 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div class="card p-3 bg-warning-subtle border-0 shadow-sm text-center">
-                <span class="text-warning-emphasis small fw-semibold">Late</span>
-                <h4 class="fw-bold my-1 text-warning-emphasis"><?= $late_count ?></h4>
+            <div class="card p-3 bg-late-subtle border-0 shadow-sm text-center">
+                <span class="text-late small fw-semibold">Late</span>
+                <h4 class="fw-bold my-1 text-late"><?= $late_count ?></h4>
             </div>
         </div>
         <div class="col-6 col-md-3">
@@ -385,7 +463,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <td><?= (int)$semester['session_count'] ?></td>
                                     <td><?= $semester_total ?></td>
                                     <td><span class="text-success fw-semibold"><?= $semester_present ?></span></td>
-                                    <td><span class="text-warning fw-semibold"><?= $semester_late ?></span></td>
+                                    <td><span class="text-late fw-semibold"><?= $semester_late ?></span></td>
                                     <td><span class="text-danger fw-semibold"><?= (int)$semester['absent_count'] ?></span></td>
                                     <td><?= get_percentage_badge($semester_rate) ?></td>
                                 </tr>
@@ -440,7 +518,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <td><span class="badge bg-secondary-subtle text-secondary"><?= e($sm['dept_code'] ?? 'N/A') ?></span></td>
                                     <td><?= $t_cls ?></td>
                                     <td><span class="text-success fw-semibold"><?= $p_cls ?></span></td>
-                                    <td><span class="text-warning fw-semibold"><?= $l_cls ?></span></td>
+                                    <td><span class="text-late fw-semibold"><?= $l_cls ?></span></td>
                                     <td><span class="text-danger fw-semibold"><?= $a_cls ?></span></td>
                                     <td><?= get_percentage_badge($pct) ?></td>
                                     <td>
@@ -509,5 +587,16 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
     </div>
 </div>
+
+<?php if (($_GET['print'] ?? '') === '1'): ?>
+    <script>
+        window.addEventListener('load', function () {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('print');
+            window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+            window.print();
+        });
+    </script>
+<?php endif; ?>
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -1,5 +1,5 @@
 /**
- * HajiriKhata Attendance System - Frontend Scripts
+ * Hajirika Attendance System - Frontend Scripts
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -67,10 +67,10 @@ document.addEventListener('DOMContentLoaded', function () {
     function highlightRow(radio) {
         const row = radio.closest('tr');
         if (!row) return;
-        row.classList.remove('table-success', 'table-danger', 'table-warning');
+        row.classList.remove('table-success', 'table-danger', 'table-late');
         if (radio.value === 'Present') row.classList.add('table-success', 'table-opacity-10');
         else if (radio.value === 'Absent') row.classList.add('table-danger', 'table-opacity-10');
-        else if (radio.value === 'Late') row.classList.add('table-warning', 'table-opacity-10');
+        else if (radio.value === 'Late') row.classList.add('table-late', 'table-opacity-10');
     }
 
     // Listen to changes on attendance radios

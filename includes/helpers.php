@@ -101,7 +101,7 @@ function get_status_badge(string $status): string {
     return match (strtolower(trim($status))) {
         'present' => '<span class="badge bg-success px-2.5 py-1.5 rounded-pill"><i class="bi bi-check-circle me-1"></i>Present</span>',
         'absent'  => '<span class="badge bg-danger px-2.5 py-1.5 rounded-pill"><i class="bi bi-x-circle me-1"></i>Absent</span>',
-        'late'    => '<span class="badge bg-warning text-dark px-2.5 py-1.5 rounded-pill"><i class="bi bi-clock-history me-1"></i>Late</span>',
+        'late'    => '<span class="badge bg-late-subtle text-late border border-late-subtle px-2.5 py-1.5 rounded-pill"><i class="bi bi-clock-history me-1"></i>Late</span>',
         default   => '<span class="badge bg-secondary px-2.5 py-1.5 rounded-pill">' . e($status) . '</span>'
     };
 }

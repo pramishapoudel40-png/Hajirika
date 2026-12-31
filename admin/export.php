@@ -13,9 +13,11 @@ require_role(['admin', 'teacher']);
 
 // Filter Parameters
 $subject_id    = !empty($_GET['subject_id']) ? (int)$_GET['subject_id'] : 0;
+$semester_id   = !empty($_GET['semester_id']) ? (int)$_GET['semester_id'] : 0;
 $department_id = !empty($_GET['department_id']) ? (int)$_GET['department_id'] : 0;
 $student_id    = !empty($_GET['student_id']) ? (int)$_GET['student_id'] : 0;
 $status        = clean_input($_GET['status'] ?? '');
+$attendance_date = clean_input($_GET['attendance_date'] ?? '');
 $from_date     = clean_input($_GET['from_date'] ?? '');
 $to_date       = clean_input($_GET['to_date'] ?? '');
 
@@ -30,13 +32,17 @@ $where = ["1=1"];
 $params = [];
 
 if ($user['role'] === 'teacher') {
-    $where[] = "a.teacher_id = :auth_teacher_id";
-    $params[':auth_teacher_id'] = $teacher_id;
+    $where[] = "EXISTS (SELECT 1 FROM subject_teacher st WHERE st.subject_id = a.subject_id AND st.teacher_id = :assigned_teacher_id)";
+    $params[':assigned_teacher_id'] = $teacher_id;
 }
 
 if ($subject_id > 0) {
     $where[] = "a.subject_id = :subject_id";
     $params[':subject_id'] = $subject_id;
+}
+if ($semester_id > 0) {
+    $where[] = "s.semester_id = :semester_id";
+    $params[':semester_id'] = $semester_id;
 }
 if ($department_id > 0) {
     $where[] = "s.department_id = :department_id";
@@ -50,11 +56,15 @@ if (!empty($status)) {
     $where[] = "a.status = :status";
     $params[':status'] = $status;
 }
-if (!empty($from_date)) {
+if ($attendance_date !== '') {
+    $where[] = "a.attendance_date = :attendance_date";
+    $params[':attendance_date'] = $attendance_date;
+}
+if ($attendance_date === '' && !empty($from_date)) {
     $where[] = "a.attendance_date >= :from_date";
     $params[':from_date'] = $from_date;
 }
-if (!empty($to_date)) {
+if ($attendance_date === '' && !empty($to_date)) {
     $where[] = "a.attendance_date <= :to_date";
     $params[':to_date'] = $to_date;
 }
