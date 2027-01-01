@@ -156,6 +156,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </button>
         </form>
 
+        <div class="text-center">
+            <a href="<?= BASE_URL ?>forgot_password.php" class="text-decoration-none small">
+                Forgot password?
+            </a>
+        </div>
+
             </div>
         </div>
     </div>
