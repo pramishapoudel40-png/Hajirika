@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $roll_no       = strtoupper(clean_input($_POST['roll_no'] ?? ''));
         $username      = strtolower(clean_input($_POST['username'] ?? ''));
         $email         = strtolower(clean_input($_POST['email'] ?? ''));
-        $password      = $_POST['password'] ?? 'student123';
+        $password      = $_POST['password'] ?? '';
         $department_id = !empty($_POST['department_id']) ? (int)$_POST['department_id'] : null;
         $semester_id   = (int)($_POST['semester_id'] ?? 0);
         $phone         = clean_input($_POST['phone'] ?? '');
@@ -329,8 +329,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Password <span class="text-danger">*</span></label>
-                        <input type="password" name="password" class="form-control" value="student123" required>
-                        <small class="text-muted">Default: <code>student123</code></small>
+                        <input type="password" name="password" class="form-control" placeholder="Password" required>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Phone Number</label>

@@ -419,8 +419,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Password <span class="text-danger">*</span></label>
-                        <input type="password" name="password" class="form-control" value="student123" required>
-                        <small class="text-muted">Default: <code>student123</code></small>
+                        <input type="password" name="password" class="form-control" placeholder="Password" required>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Phone Number</label>
