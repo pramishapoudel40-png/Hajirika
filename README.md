@@ -1,1 +1,1 @@
-## Designed and developed by Sarmila & Pramisha
+## Designed and developed by Pramisha and Sarmila.
