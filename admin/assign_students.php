@@ -101,17 +101,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'bulk_enroll') {
         $student_ids = $_POST['student_ids'] ?? [];
+        if (is_array($student_ids)) {
+            $student_ids = array_values(array_unique(array_filter(
+                array_map('intval', $student_ids),
+                static function ($student_id) {
+                    return $student_id > 0;
+                }
+            )));
+        } else {
+            $student_ids = [];
+        }
+
         if (!empty($student_ids) && $subject_id > 0) {
-            $pdo->beginTransaction();
             try {
-                $stmt = $pdo->prepare("INSERT IGNORE INTO subject_student (subject_id, student_id) VALUES (?, ?)");
+                $pdo->beginTransaction();
+                $stmt = $pdo->prepare("
+                    INSERT IGNORE INTO subject_student (subject_id, student_id)
+                    SELECT s.id, u.id
+                    FROM subjects s
+                    JOIN users u ON u.semester_id = s.semester_id AND u.role = 'student'
+                    WHERE s.id = ? AND u.id = ?
+                ");
+                $enrolled_count = 0;
                 foreach ($student_ids as $s_id) {
                     $stmt->execute([$subject_id, (int)$s_id]);
+                    $enrolled_count += $stmt->rowCount();
                 }
                 $pdo->commit();
-                set_flash(count($student_ids) . " students successfully enrolled into subject!", "success");
+                if ($enrolled_count > 0) {
+                    set_flash("{$enrolled_count} students successfully enrolled into subject!", "success");
+                } else {
+                    set_flash("No new students were enrolled. Choose students from the subject's semester who are not already enrolled.", "warning");
+                }
             } catch (PDOException $e) {
-                $pdo->rollBack();
+                if ($pdo->inTransaction()) {
+                    $pdo->rollBack();
+                }
                 set_flash("Enrollment error: " . $e->getMessage(), "danger");
             }
         } else {
@@ -172,9 +197,14 @@ if ($subject_id > 0) {
     $stmt = $pdo->prepare("
         SELECT u.id, u.roll_no, u.full_name, u.email, d.code AS dept_code
         FROM users u
+        JOIN subjects s ON s.id = :subj AND u.semester_id = s.semester_id
         LEFT JOIN departments d ON u.department_id = d.id
-        WHERE u.role = 'student' 
-          AND u.id NOT IN (SELECT student_id FROM subject_student WHERE subject_id = :subj)
+        WHERE u.role = 'student'
+          AND NOT EXISTS (
+              SELECT 1
+              FROM subject_student ss
+              WHERE ss.subject_id = s.id AND ss.student_id = u.id
+          )
         ORDER BY u.roll_no ASC
     ");
     $stmt->execute([':subj' => $subject_id]);
@@ -302,7 +332,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php if (empty($available_students)): ?>
                             <div class="p-4 text-center text-muted">
                                 <i class="bi bi-check-circle fs-2 text-success d-block mb-2"></i>
-                                All existing students are already enrolled. You can still add a new student above.
+                                No other students from <?= e($current_subject['sem_name']) ?> are available. You can still add a new student above.
                             </div>
                         <?php else: ?>
                             <div class="p-2.5 bg-light border-bottom d-flex justify-content-between align-items-center">
