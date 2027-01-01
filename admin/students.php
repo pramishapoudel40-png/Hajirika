@@ -309,21 +309,21 @@ require_once __DIR__ . '/../includes/header.php';
                 <div class="row">
                     <div class="col-md-7 mb-3">
                         <label class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
-                        <input type="text" name="full_name" class="form-control" placeholder="e.g. John Doe" required>
+                        <input type="text" name="full_name" class="form-control" placeholder="Name" required>
                     </div>
                     <div class="col-md-5 mb-3">
                         <label class="form-label fw-semibold">Roll Number <span class="text-danger">*</span></label>
-                        <input type="text" name="roll_no" class="form-control" placeholder="e.g. CS-2024-06" required style="text-transform: uppercase;">
+                        <input type="text" name="roll_no" class="form-control" placeholder="Roll Number" required style="text-transform: uppercase;">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Username <span class="text-danger">*</span></label>
-                        <input type="text" name="username" class="form-control" placeholder="e.g. jdoe" required>
+                        <input type="text" name="username" class="form-control" placeholder="Username" required>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
-                        <input type="email" name="email" class="form-control" placeholder="e.g. jdoe@college.edu" required>
+                        <input type="email" name="email" class="form-control" placeholder="username@college.edu" required>
                     </div>
                 </div>
                 <div class="row">
@@ -334,7 +334,7 @@ require_once __DIR__ . '/../includes/header.php';
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-semibold">Phone Number</label>
-                        <input type="text" name="phone" class="form-control" placeholder="+1-555-0199">
+                        <input type="text" name="phone" class="form-control" placeholder="Phone">
                     </div>
                 </div>
                 <div class="mb-3">

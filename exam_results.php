@@ -455,7 +455,7 @@ require_once __DIR__ . '/includes/header.php';
                                 <div class="col-md-4">
                                     <label for="exam-name" class="form-label fw-semibold">Exam name</label>
                                     <input class="form-control" id="exam-name" name="exam_name" maxlength="100" required
-                                               value="<?= e($posted_exam_name) ?>" placeholder="e.g. Midterm">
+                                               value="<?= e($posted_exam_name) ?>" placeholder="Final/Midterm">
                                 </div>
                                 <div class="col-md-4">
                                     <label for="exam-date" class="form-label fw-semibold">Exam date</label>
@@ -465,7 +465,7 @@ require_once __DIR__ . '/includes/header.php';
                                 <div class="col-md-4">
                                     <label for="max-marks" class="form-label fw-semibold">Maximum marks</label>
                                     <input class="form-control" type="number" id="max-marks" name="max_marks" min="0.01" max="999999.99" step="0.01" required
-                                           value="<?= e($posted_max_marks) ?>" placeholder="e.g. 100">
+                                           value="<?= e($posted_max_marks) ?>" placeholder="Minimun marks">
                                 </div>
                             </div>
 

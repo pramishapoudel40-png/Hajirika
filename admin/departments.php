@@ -198,11 +198,11 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="modal-body">
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Department Name <span class="text-danger">*</span></label>
-                    <input type="text" name="name" class="form-control" placeholder="e.g. Computer Science & Engineering" required>
+                    <input type="text" name="name" class="form-control" placeholder="Department Name" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Department Code <span class="text-danger">*</span></label>
-                    <input type="text" name="code" class="form-control" placeholder="e.g. CSE" required style="text-transform: uppercase;">
+                    <input type="text" name="code" class="form-control" placeholder="Department Code" required style="text-transform: uppercase;">
                 </div>
             </div>
             <div class="modal-footer">

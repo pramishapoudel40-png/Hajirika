@@ -210,11 +210,11 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="modal-body">
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Semester Name <span class="text-danger">*</span></label>
-                    <input type="text" name="name" class="form-control" placeholder="e.g. First Semester" required>
+                    <input type="text" name="name" class="form-control" placeholder="Semester Name" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Semester Code <span class="text-danger">*</span></label>
-                    <input type="text" name="code" class="form-control" placeholder="e.g. SEM-1" required style="text-transform: uppercase;">
+                    <input type="text" name="code" class="form-control" placeholder="Semester Code" required style="text-transform: uppercase;">
                 </div>
             </div>
             <div class="modal-footer">

@@ -257,11 +257,11 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="modal-body">
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Subject Code <span class="text-danger">*</span></label>
-                    <input type="text" name="subject_code" class="form-control" placeholder="e.g. CS104" required style="text-transform: uppercase;">
+                    <input type="text" name="subject_code" class="form-control" placeholder="Subject Code" required style="text-transform: uppercase;">
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Subject Name <span class="text-danger">*</span></label>
-                    <input type="text" name="subject_name" class="form-control" placeholder="e.g. Software Engineering" required>
+                    <input type="text" name="subject_name" class="form-control" placeholder=" Subject Name" required>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">
